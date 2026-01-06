@@ -1,0 +1,32 @@
+metrics:
+  - name: click_rate
+    description: Ratio of clicks to sends.
+    definition: clicks::float / NULLIF(sends, 0)
+    source_model: fct_campaign_daily
+    grain: [campaign_id, day]
+    dimensions: [campaign_id]
+    time_windows: [7d, 30d, 90d]
+
+  - name: open_rate
+    description: Ratio of opens to sends.
+    definition: opens::float / NULLIF(sends, 0)
+    source_model: fct_campaign_daily
+    grain: [campaign_id, day]
+    dimensions: [campaign_id]
+    time_windows: [7d, 30d, 90d]
+
+  - name: sends
+    description: Total sends.
+    definition: sends
+    source_model: fct_campaign_daily
+    grain: [campaign_id, day]
+    dimensions: [campaign_id]
+    time_windows: [7d, 30d, 90d]
+
+  - name: clicks
+    description: Total clicks.
+    definition: clicks
+    source_model: fct_campaign_daily
+    grain: [campaign_id, day]
+    dimensions: [campaign_id]
+    time_windows: [7d, 30d, 90d]

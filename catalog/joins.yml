@@ -1,0 +1,9 @@
+joins:
+  - left: fct_campaign_daily
+    right: dim_campaign
+    "on": campaign_id
+    type: left
+
+# NOTE:
+# In YAML 1.1, the bare word `on` can be interpreted as a boolean.
+# Quoting "on" avoids PyYAML parsing it as True.

@@ -1,0 +1,22 @@
+models:
+  - name: fct_campaign_daily
+    description: Daily campaign performance metrics aggregated from email_events.
+    grain: [campaign_id, day]
+    time_column: day
+    primary_key: [campaign_id, day]
+    pii: false
+    tags: [marketing, fact]
+
+  - name: dim_campaign
+    description: Campaign attributes (name, created_at).
+    grain: [campaign_id]
+    primary_key: [campaign_id]
+    pii: false
+    tags: [marketing, dimension]
+
+  - name: dim_user
+    description: User attributes. Email is PII; do not expose in analytics answers.
+    grain: [user_id]
+    primary_key: [user_id]
+    pii: true
+    tags: [identity, dimension]
